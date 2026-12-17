@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12233d"><title>Nadal en família · Girona</title>
+<style>
+:root{color-scheme:light;--night:#12233d;--ink:#172a42;--soft:#ecf3fa;--accent:#17694f;--muted:#4e6178;--edge:#cad8e5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7fb;font:1rem/1.5 system-ui,sans-serif}
+header{background:linear-gradient(115deg,#12233d,#194769);color:white;padding:2.1rem max(1rem,calc((100vw - 1060px)/2)) 2.8rem}
+header p{margin:.4rem 0 0;color:#e3effb}h1{font-size:clamp(2rem,6vw,3.35rem);line-height:1.04;margin:.25rem 0}.eyebrow{font-weight:750;letter-spacing:.11em;font-size:.81rem}
+main{width:min(1060px,100% - 2rem);margin:-1.35rem auto 0}main section{border:1px solid var(--edge);background:white;border-radius:1rem;padding:1rem}
+h2,h3{line-height:1.18}h2{font-size:1.24rem;margin:.05rem 0 .8rem}.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+button,input,select{font:inherit;border:1px solid #73879b;border-radius:.65rem;background:white;color:var(--ink);min-height:44px;padding:.42rem .65rem}
+button{cursor:pointer;font-weight:650}button[aria-pressed=true]{color:white;background:#235278;border-color:#235278}.reset{margin-left:auto}
+:focus-visible{outline:3px solid #0e6ea6;outline-offset:3px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.65rem}
+label{display:grid;gap:.22rem;font-size:.86rem;font-weight:670}label input,label select{width:100%;min-width:0;font-size:.95rem}.lookup{grid-column:span 2}
+.small{color:var(--muted);font-size:.875rem;margin:.55rem 0 0}.summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:1.15rem 0 .6rem;gap:.3rem}.summary h2{margin:0}#counter{margin:0;font-weight:650;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:.7rem;align-items:start}.cards article{border:1px solid var(--edge);background:white;padding:.9rem;border-radius:.85rem;min-width:0;box-shadow:0 2px 6px #12233d0d}
+.card-top{display:flex;gap:.45rem;justify-content:space-between;align-items:flex-start;color:var(--muted);font-size:.85rem}
+.badge{padding:.18rem .49rem;border-radius:.44rem;background:var(--soft);font-weight:650}.badge.free{color:#0e6647;background:#e4f4eb}
+h3{margin:.65rem 0 .35rem;font-size:1.15rem}.card-meta{margin:.2rem 0}.card-kind{font-size:.82rem;color:#355779;margin:0 0 .2rem}
+.card-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.62rem}.card-links a{color:#17547f;font-weight:650;display:inline-flex;align-items:center;min-height:40px}
+.empty{grid-column:1/-1;color:var(--muted);background:#fff;padding:1rem;border-radius:.8rem}footer{width:min(1060px,100% - 2rem);margin:1rem auto 2rem;font-size:.85rem;color:var(--muted)}#more{margin:.85rem auto;display:block}#more[hidden]{display:none}
+@media(max-width:440px){header{padding-top:1.7rem}main{width:calc(100% - 1.15rem)}main section{padding:.7rem}.fields{grid-template-columns:1fr 1fr}.reset{margin-left:0}.lookup{grid-column:1/-1}}
+</style></head>
+<body><header><p class="eyebrow">AGENDA INFANTIL I FAMILIAR</p><h1>Nadal en família</h1><p>Província de Girona · Nadal 2026 i Reis 2027</p></header>
+<main><section aria-labelledby="fh"><h2 id="fh">Filtra els plans</h2><form id="filters">
+<div class="chips"><button type="button" id="today" aria-pressed="false">Avui</button><button type="button" id="weekend" aria-pressed="false">Cap de setmana</button><button type="button" id="free" aria-pressed="false">Gratuïtes</button><button type="reset" class="reset">Neteja filtres</button></div>
+<div class="fields">
+<label class="lookup">Cerca per activitat o municipi<input type="search" id="q" placeholder="Pessebre, Olot, fanalets…" autocomplete="off"></label>
+<label>Comarca<select id="county"><option value="">Totes les comarques</option></select></label>
+<label>Tipus d’activitat<select id="kind"><option value="">Tots els tipus</option></select></label>
+<label>Des del dia<input type="date" id="from"></label><label>Fins al dia<input type="date" id="to"></label>
+<label>Preu<select id="pay"><option value="">Tots els preus</option><option value="free">Gratuïtes</option><option value="paid">De pagament</option><option value="unknown">No publicat</option></select></label>
+<label>Tarifa mínima (€)<input type="number" id="min" min="0" step="0.01" inputmode="decimal" placeholder="Sense mínim"></label>
+<label>Tarifa màxima (€)<input type="number" id="max" min="0" step="0.01" inputmode="decimal" placeholder="Sense màxim"></label></div>
+<p class="small">El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.</p>
+</form></section><div class="summary"><h2>Activitats</h2><p id="counter" role="status" aria-live="polite"></p></div><div class="cards" id="cards"></div><button id="more" type="button" hidden>Mostra més activitats</button><noscript>Activa JavaScript per consultar l’agenda i aplicar els filtres.</noscript></main>
+<footer>Selecció de les activitats i sessions amb informació publicada. Pot no incloure tots els municipis o canvis d’última hora.</footer>
+<script src="./activitats.js"></script>
+<script>
+'use strict';
+const data = window.ACTIVITATS || [];
+const by=id=>document.getElementById(id);
+const form=by('filters'), cards=by('cards'), count=by('counter'), more=by('more');
+const dayFmt=new Intl.DateTimeFormat('ca-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const mad=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'});
+const iso=date=>date.toISOString().slice(0,10);
+function localDay(now=new Date()){
+ const parts=Object.fromEntries(mad.formatToParts(now).map(x=>[x.type,x.value]));return [parts.year,parts.month,parts.day].join('-');
+}
+function weekendSpan(today){
+ const start=new Date(today+'T12:00:00Z'), w=start.getUTCDay();start.setUTCDate(start.getUTCDate()+(w===0?-1:(6-w)));
+ const end=new Date(start);end.setUTCDate(end.getUTCDate()+1);return [iso(start),iso(end)];
+}
+const clean=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function matches(row,f){
+ const end=row.until||row.d;
+ return (!f.from||end>=f.from)&&(!f.to||row.d<=f.to)&&(!f.county||f.county===row.county)&&(!f.kind||f.kind===row.kind)&&(!f.pay||f.pay===row.pay)&&(!f.q||clean([row.t,row.m,row.l,row.county,row.kind,row.a,row.n].join(' ')).includes(clean(f.q)))&&
+ ((f.min===null&&f.max===null)||(Number.isFinite(row.price)&&(f.min===null||row.price>=f.min)&&(f.max===null||row.price<=f.max)));
+}
+function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+function link(url,label){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const a=el('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
+function keyDay(d){return d?dayFmt.format(new Date(d+'T12:00:00Z')):'';}
+function card(r){
+ const a=el('article'), top=el('div','','card-top');top.append(el('span',keyDay(r.d)+(r.until&&r.until!==r.d?' – '+keyDay(r.until):'')));
+ top.append(el('span',r.pay==='free'?'Gratuïta':r.pay==='paid'?'De pagament':'Preu no publicat','badge '+r.pay));
+ a.append(top,el('h3',r.t),el('p',[r.kind,r.county].filter(Boolean).join(' · '),'card-kind'));
+ a.append(el('p',[r.l,r.m].filter(Boolean).join(' · '),'card-meta'),el('p',r.h||'Horari no publicat','card-meta'));
+ if(r.p&&r.pay!=='unknown'&&!/^gratu[iï]t[ae]?$/i.test(r.p))a.append(el('p',r.p,'small'));
+ if(r.a)a.append(el('p','Edat indicada: '+r.a,'small'));if(r.n)a.append(el('p',r.n,'small'));
+ const links=el('div','','card-links');
+ const place=r.l&&!/no (confirmat|publicat)|punt exacte/i.test(r.l)?r.l+', ':'';
+ const map=link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+r.m+', Girona'),place?'Google Maps':'Municipi a Maps');
+ const source=link(r.u,'Programa i font');if(map)links.append(map);if(source)links.append(source);a.append(links);return a;
+}
+const entries=data.slice().sort((x,y)=>x.d.localeCompare(y.d)||(x.h?.match(/^\d\d:\d\d/)?.[0]||'99').localeCompare(y.h?.match(/^\d\d:\d\d/)?.[0]||'99')||x.m.localeCompare(y.m,'ca'));
+for(const k of ['county','kind'])for(const x of Array.from(new Set(entries.map(r=>r[k]).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ca')))by(k).append(new Option(x,x));
+let limit=24;
+function fieldNumber(id){const e=by(id);return e.value===''?null:e.valueAsNumber;}
+function setDates(a,b){by('from').value=a;by('to').value=b;render(true);}
+function filters(){return {q:by('q').value.trim(),county:by('county').value,kind:by('kind').value,pay:by('pay').value,from:by('from').value,to:by('to').value,min:fieldNumber('min'),max:fieldNumber('max')};}
+function render(reset=false){
+ if(reset)limit=24;const f=filters(), day=localDay(), weekends=weekendSpan(day);
+ by('today').setAttribute('aria-pressed',String(f.from===day&&f.to===day));
+ by('weekend').setAttribute('aria-pressed',String(f.from===weekends[0]&&f.to===weekends[1]));
+ by('free').setAttribute('aria-pressed',String(f.pay==='free'));
+ const issue=f.from&&f.to&&f.from>f.to?'La data inicial ha de ser anterior o igual a la final.':f.min!==null&&f.max!==null&&f.min>f.max?'El preu mínim no pot superar el màxim.':'';
+ const result=issue?[]:entries.filter(r=>matches(r,f));
+ cards.replaceChildren();count.textContent=result.length+' '+(result.length===1?'cita':'cites');
+ if(!result.length)cards.append(el('p',issue||'No hi ha cap cita amb aquests filtres. Prova d’ampliar les dates, la comarca o el preu.','empty'));
+ else{const frag=document.createDocumentFragment();for(const r of result.slice(0,limit))frag.append(card(r));cards.append(frag);}
+ more.hidden=result.length<=limit;
+}
+form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',()=>render(true));form.addEventListener('reset',()=>setTimeout(()=>render(true),0));
+by('today').addEventListener('click',()=>{const t=localDay();by('today').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(t,t);});
+by('weekend').addEventListener('click',()=>by('weekend').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(...weekendSpan(localDay())));
+by('free').addEventListener('click',()=>{by('pay').value=by('pay').value==='free'?'':'free';render(true);});more.addEventListener('click',()=>{limit+=24;render();});render();
+</script></body></html>
