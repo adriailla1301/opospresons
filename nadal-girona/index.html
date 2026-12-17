@@ -15,7 +15,7 @@ label{display:grid;gap:.22rem;font-size:.86rem;font-weight:670}label input,label
 .small{color:var(--muted);font-size:.875rem;margin:.55rem 0 0}.summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:1.15rem 0 .6rem;gap:.3rem}.summary h2{margin:0}#counter{margin:0;font-weight:650;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(285px,100%),1fr));gap:.7rem;align-items:start}.cards article{border:1px solid var(--edge);background:white;padding:.9rem;border-radius:.85rem;min-width:0;box-shadow:0 2px 6px #12233d0d}
 .card-top{display:flex;gap:.45rem;justify-content:space-between;align-items:flex-start;color:var(--muted);font-size:.85rem}
-.badge{padding:.18rem .49rem;border-radius:.44rem;background:var(--soft);font-weight:650}.badge.free{color:#0e6647;background:#e4f4eb}
+.badge{padding:.18rem .49rem;border-radius:.44rem;background:var(--soft);font-weight:650}.badge.free{color:#0e6647;background:#e4f4eb}.badge.unknown{color:#704600;background:#fff2d6}
 h3{margin:.65rem 0 .35rem;font-size:1.15rem}.card-meta{margin:.2rem 0}.card-kind{font-size:.82rem;color:#355779;margin:0 0 .2rem}
 .card-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.62rem}.card-links a{color:#17547f;font-weight:650;display:inline-flex;align-items:center;min-height:40px}
 .empty{grid-column:1/-1;color:var(--muted);background:#fff;padding:1rem;border-radius:.8rem}footer{width:min(1060px,100% - 2rem);margin:1rem auto 2rem;font-size:.85rem;color:var(--muted)}#more{margin:.85rem auto;display:block}#more[hidden]{display:none}
@@ -44,10 +44,10 @@ header .language button[aria-pressed=true]{display:none}
 <label><span data-i18n="county">Comarca</span><select id="county"><option value="" data-i18n="allCounties">Totes les comarques</option></select></label>
 <label><span data-i18n="kind">Tipus d’activitat</span><select id="kind"><option value="" data-i18n="allKinds">Tots els tipus</option></select></label>
 <label><span data-i18n="from">Des del dia</span><input type="date" id="from"></label><label><span data-i18n="to">Fins al dia</span><input type="date" id="to"></label>
-<label><span data-i18n="pay">Preu</span><select id="pay"><option value="" data-i18n="allPrices">Tots els preus</option><option value="free" data-i18n="free">Gratuïtes</option><option value="paid" data-i18n="paid">De pagament</option><option value="unknown" data-i18n="unknown">No publicat</option></select></label>
+<label><span data-i18n="pay">Preu</span><select id="pay"><option value="" data-i18n="allPrices">Tots els preus</option><option value="free" data-i18n="free">Gratuïtes</option><option value="paid" data-i18n="paid">De pagament</option><option value="unknown" data-i18n="unknown">Preu no confirmat</option></select></label>
 <label><span data-i18n="min">Tarifa mínima (€)</span><input type="number" id="min" min="0" step="0.01" inputmode="decimal" data-placeholder="minPlaceholder" placeholder="Sense mínim"></label>
 <label><span data-i18n="max">Tarifa màxima (€)</span><input type="number" id="max" min="0" step="0.01" inputmode="decimal" data-placeholder="maxPlaceholder" placeholder="Sense màxim"></label></div>
-<p class="small" data-i18n="finePrint">El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.</p>
+<p class="small" data-i18n="finePrint">Les activitats sense preu confirmat s’inclouen a «Gratuïtes» i compten com a 0 € en el rang de preu. Podrien ser de pagament.</p>
 </form></section><div class="summary"><h2 data-i18n="activities">Activitats</h2><p id="counter" role="status" aria-live="polite"></p></div><div class="cards" id="cards"></div><button id="more" type="button" hidden data-i18n="more">Mostra més activitats</button><noscript>Activa JavaScript per consultar l’agenda i aplicar els filtres. <span lang="en">Enable JavaScript to browse events and use the filters.</span></noscript></main>
 <footer data-i18n="footer">Selecció de les activitats i sessions amb informació publicada. Pot no incloure tots els municipis o canvis d’última hora.</footer>
 <script src="./activitats.js"></script>
@@ -130,8 +130,8 @@ const wording = {
   "Paid"
  ],
  "unknown": [
-  "No publicat",
-  "Not listed"
+  "Preu no confirmat",
+  "Price unconfirmed"
  ],
  "min": [
   "Tarifa mínima (€)",
@@ -142,8 +142,8 @@ const wording = {
   "Maximum price (€)"
  ],
  "finePrint": [
-  "El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.",
-  "The range uses the lowest published price and excludes events without a listed price. Check the source for terms and times before setting off."
+  "Les activitats sense preu confirmat s’inclouen a «Gratuïtes» i compten com a 0 € en el rang de preu. Podrien ser de pagament.",
+  "Events without a confirmed price appear under Free and count as €0 in the price range. There may still be a charge."
  ],
  "activities": [
   "Activitats",
@@ -186,8 +186,12 @@ const wording = {
   "Free"
  ],
  "unknownBadge": [
-  "Preu no publicat",
-  "Price not listed"
+  "Preu no confirmat",
+  "Price unconfirmed"
+ ],
+ "unknownNote": [
+  "Podria ser de pagament. Confirma el preu amb l’organització.",
+  "There may be a charge. Check the price with the organiser."
  ],
  "hoursMissing": [
   "Horari no publicat",
@@ -248,8 +252,10 @@ function weekendSpan(today){
 const clean=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function matches(row,f){
  const end=row.until||row.d;
- return (!f.from||end>=f.from)&&(!f.to||row.d<=f.to)&&(!f.county||f.county===row.county)&&(!f.kind||f.kind===row.kind)&&(!f.pay||f.pay===row.pay)&&(!f.q||clean([row.t,row.m,row.l,row.county,row.kind,row.a,row.n,kindsEN[row.kind],...['t','l','h','p','a','n'].map(k=>enField(row,k))].join(' ')).includes(clean(f.q)))&&
- ((f.min===null&&f.max===null)||(Number.isFinite(row.price)&&(f.min===null||row.price>=f.min)&&(f.max===null||row.price<=f.max)));
+ const price=row.pay==='unknown'?0:row.price;
+ const payMatches=!f.pay||f.pay===row.pay||(f.pay==='free'&&row.pay==='unknown');
+ return (!f.from||end>=f.from)&&(!f.to||row.d<=f.to)&&(!f.county||f.county===row.county)&&(!f.kind||f.kind===row.kind)&&payMatches&&(!f.q||clean([row.t,row.m,row.l,row.county,row.kind,row.a,row.n,kindsEN[row.kind],...['t','l','h','p','a','n'].map(k=>enField(row,k))].join(' ')).includes(clean(f.q)))&&
+ ((f.min===null&&f.max===null)||(Number.isFinite(price)&&(f.min===null||price>=f.min)&&(f.max===null||price<=f.max)));
 }
 function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
 function link(url,label){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return null;const a=el('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
@@ -259,6 +265,7 @@ function card(r){
  top.append(el('span',r.pay==='free'?tr('freeBadge'):r.pay==='paid'?tr('paid'):tr('unknownBadge'),'badge '+r.pay));
  a.append(top,el('h3',showField(r,'t')),el('p',[kindName(r.kind),r.county].filter(Boolean).join(' · '),'card-kind'));
  a.append(el('p',[showField(r,'l'),r.m].filter(Boolean).join(' · '),'card-meta'),el('p',showField(r,'h')||tr('hoursMissing'),'card-meta'));
+ if(r.pay==='unknown')a.append(el('p',tr('unknownNote'),'small'));
  if(r.p&&r.pay!=='unknown'&&!/^gratu[iï]t[ae]?$/i.test(r.p))a.append(el('p',showField(r,'p'),'small'));
  if(r.a)a.append(el('p',tr('age')+showField(r,'a'),'small'));if(r.n)a.append(el('p',showField(r,'n'),'small'));
  const links=el('div','','card-links');
