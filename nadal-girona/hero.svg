@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111e35"/><stop offset="1" stop-color="#1b4147"/></linearGradient>
+<linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffebae"/><stop offset="1" stop-color="#d89c4c"/></linearGradient>
+<pattern id="quilt" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#9f3248"/><path d="M0 16 16 0l16 16-16 16Z" fill="#b34754" stroke="#f1a86f" stroke-opacity=".42"/><circle cx="16" cy="16" r="2" fill="#ecb274"/></pattern>
+<path id="spark" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>
+<path id="crown" d="m-31-28 3-24 13 13L0-56l15 17 13-13 3 24Z" fill="url(#gold)" stroke="#b87738" stroke-width="2"/>
+</defs>
+<rect width="900" height="400" fill="url(#sky)"/>
+<circle cx="436" cy="90" r="64" fill="#f3be6d" opacity=".055"/><circle cx="436" cy="90" r="45" fill="#f3be6d" opacity=".09"/>
+<g fill="#eec880" opacity=".75"><use href="#spark" x="112" y="106"/><use href="#spark" x="208" y="79"/><use href="#spark" x="323" y="144"/><use href="#spark" x="545" y="109"/><use href="#spark" x="693" y="73"/><use href="#spark" x="798" y="112"/><use href="#spark" x="855" y="165"/><use href="#spark" x="52" y="155"/></g>
+<g fill="#e6c29d" opacity=".55"><circle cx="76" cy="70" r="2"/><circle cx="165" cy="160" r="2"/><circle cx="295" cy="72" r="2"/><circle cx="378" cy="65" r="2"/><circle cx="582" cy="65" r="2"/><circle cx="615" cy="138" r="2"/><circle cx="760" cy="147" r="2"/><circle cx="832" cy="72" r="2"/></g>
+<path d="m436 32 7 47 42 11-42 9-7 54-7-54-42-9 42-11Z" fill="url(#gold)"/><path d="m418 72 18 11 19-11-11 18 11 19-19-11-18 11 10-19Z" fill="#fff1bc"/>
+<path d="M0 284q100-75 235-52t207 13 180-4 278-1v160H0Z" fill="#203841"/>
+<path d="M0 320q169-26 315 0t304-2 281 0v82H0Z" fill="#496260"/>
+<path d="M0 353q151-20 312-3t316-3 272 4v49H0Z" fill="#b99571"/>
+<g fill="#f4cb92" opacity=".7"><ellipse cx="149" cy="374" rx="70" ry="3"/><ellipse cx="457" cy="377" rx="70" ry="3"/><ellipse cx="731" cy="380" rx="70" ry="3"/></g>
+<!-- Melchior -->
+<g transform="translate(440 241)">
+<path d="M-25 16q-37 34-48 103 67 21 128-1L27 17Z" fill="#447b71"/><path d="M-35 25-16 17 19 120l-39 6Z" fill="#578f82"/><path d="M25 25 46 39 61 118l-27 4Z" fill="#305b55"/>
+<path d="M-31 34Q0 56 33 32L18 60-7 68Z" fill="url(#gold)"/><ellipse cy="-4" rx="33" ry="38" fill="#e1ae86"/>
+<path d="M-33-10q-8 38 14 53L0 56 25 38q18-17 8-46Q25 16 0 16-23 15-33-10Z" fill="#e8e1c9"/>
+<use href="#crown"/><path d="M-16-5q4-4 8 0m18 0q4-4 8 0" fill="none" stroke="#3b2b31" stroke-width="2.7" stroke-linecap="round"/><path d="M-7 25q7 6 14 0" fill="none" stroke="#845a56" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-29 85h57v22h-57z" fill="#935b42"/><path d="M-34 83q8-11 15-12h38q10 3 14 12Z" fill="url(#gold)"/><path d="M-5 72H6v36H-5Z" fill="#e7ad61"/>
+</g>
+<!-- Gaspar -->
+<g transform="translate(587 222)">
+<path d="M-24 21q-41 32-48 120 68 18 134-4L25 20Z" fill="#8b526e"/><path d="M-19 31 4 25 35 141l-39 5Z" fill="#a96c87"/><path d="M-31 29Q0 49 32 28L19 58l-35 3Z" fill="url(#gold)"/>
+<ellipse cy="-2" rx="33" ry="37" fill="#d89d72"/><path d="M-33-8q-8 32 10 46Q-4 53 0 46q9 7 25-9 15-15 8-46L20 12Q0 3-21 13Z" fill="#834f3a"/>
+<use href="#crown"/><path d="M-16-4q4-4 8 0m18 0q4-4 8 0m-25 26q7 6 14 0" fill="none" stroke="#422b33" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M-12 72q-23 17-11 34 8 11 23 11 17-1 24-13 10-16-13-32Z" fill="#d99651"/><path d="M-13 74h26M-20 91h40M-9 68h18" stroke="#ffd28c" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- Balthazar -->
+<g transform="translate(738 240)">
+<path d="M-26 19q-37 35-48 107 72 18 140-3L26 19Z" fill="#346a86"/><path d="M-47 46-17 25 16 134l-49 2Z" fill="#5088a1"/><path d="M-31 31Q0 53 31 30L15 60l-33 1Z" fill="url(#gold)"/>
+<ellipse cy="-2" rx="33" ry="37" fill="#986344"/><path d="M-32-7q-9 30 8 46Q0 59 22 40q17-13 10-47L18 12Q0 6-17 12Z" fill="#38272d"/>
+<use href="#crown"/><path d="M-15-4q4-4 8 0m17 0q4-4 8 0" fill="none" stroke="#30222d" stroke-width="2.7" stroke-linecap="round"/><path d="M-7 25q8 6 15 0" fill="none" stroke="#efd0ac" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M-23 89h46l-5 21h-36Z" fill="#a66c49"/><path d="M-25 87q8-15 25-15t25 15Z" fill="url(#gold)"/><circle cy="70" r="4" fill="#e7b065"/>
+</g>
+<!-- Tió de Nadal -->
+<g>
+<path d="m144 321-13 34m139-36 17 34" stroke="#704431" stroke-width="14" stroke-linecap="round"/>
+<path d="M151 245q64-25 142-18 26 6 28 45 4 35-21 49-76 21-148 9Z" fill="#9c6647" stroke="#5d4035" stroke-width="3"/>
+<path d="M192 236q56-20 108-8 24 6 28 49 1 11-4 21l-14 3-11-4-11 7-11-5-13 6-12-5-11 7-17-4-11 7-17-6Z" fill="url(#quilt)" stroke="#f1ab71" stroke-width="2.5"/>
+<ellipse cx="151" cy="285" rx="56" ry="51" fill="#deb581" stroke="#704833" stroke-width="4"/>
+<ellipse cx="150" cy="284" rx="44" ry="39" fill="none" stroke="#b8855f" stroke-width="2" opacity=".6"/>
+<path d="M96 255q-7-20 8-30 6-24 31-37 26-15 58-6 10 5 4 15l-18 24 13 23q-24-9-53-4-21 3-43 15Z" fill="#c14650" stroke="#75313f" stroke-width="3"/>
+<path d="M96 251q46-14 94-7l5 8q-56-8-98 9Z" fill="#713447"/>
+<circle cx="128" cy="281" r="4.3" fill="#49313a"/><circle cx="171" cy="279" r="4.3" fill="#49313a"/><circle cx="149" cy="291" r="5.5" fill="#b27c5c"/>
+<path d="M136 303q14 15 31-2" fill="none" stroke="#623a39" stroke-width="3" stroke-linecap="round"/><ellipse cx="119" cy="294" rx="7" ry="4" fill="#ce7b68"/><ellipse cx="180" cy="289" rx="7" ry="4" fill="#ce7b68"/>
+</g>
+</svg>
