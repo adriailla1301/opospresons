@@ -310,4 +310,6 @@ form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('inp
 by('today').addEventListener('click',()=>{const t=localDay();by('today').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(t,t);});
 by('weekend').addEventListener('click',()=>by('weekend').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(...weekendSpan(localDay())));
 by('free').addEventListener('click',()=>{by('pay').value=by('pay').value==='free'?'':'free';render(true);});more.addEventListener('click',()=>{limit+=24;render();});applyLanguage(lang);
-</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3feb5c2f35b542a0960aeee84fbcb414"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
