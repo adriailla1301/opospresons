@@ -20,28 +20,222 @@ h3{margin:.65rem 0 .35rem;font-size:1.15rem}.card-meta{margin:.2rem 0}.card-kind
 .card-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.62rem}.card-links a{color:#17547f;font-weight:650;display:inline-flex;align-items:center;min-height:40px}
 .empty{grid-column:1/-1;color:var(--muted);background:#fff;padding:1rem;border-radius:.8rem}footer{width:min(1060px,100% - 2rem);margin:1rem auto 2rem;font-size:.85rem;color:var(--muted)}#more{margin:.85rem auto;display:block}#more[hidden]{display:none}
 @media(max-width:440px){header{padding-top:1.7rem}main{width:calc(100% - 1.15rem)}main section{padding:.7rem}.fields{grid-template-columns:1fr 1fr}.reset{margin-left:0}.lookup{grid-column:1/-1}}
+.language-bar{display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap}.language{display:flex;gap:.3rem}.language button{min-height:44px;font-size:.81rem;padding:.25rem .55rem}.language button[aria-pressed=true]{background:#e3effb;border-color:#e3effb;color:#12233d}.language button:focus-visible{outline-color:white}
+/* The cover keeps the whole illustration visible, even on a narrow phone. */
+header{background:linear-gradient(130deg,#11233a 6%,#204744 100%);padding-top:1rem;padding-bottom:2.55rem}
+header .language-bar{justify-content:flex-end;min-height:44px}
+header .language button{color:#fff;background:#ffffff14;border-color:#e1c4819a;padding:.15rem .72rem}
+header .language button:hover{background:#ffffff26}
+header .language button[aria-pressed=true]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(.65rem,3vw,2.4rem);align-items:center;margin-top:.25rem}
+.hero-copy .eyebrow{color:#f7d58d}
+.hero-copy h1{max-width:13ch;line-height:1.04;font-family:Georgia,serif;font-weight:700;color:#fff4d8;margin:.45rem 0 .55rem}
+.hero-copy .hero-sub{max-width:32ch;color:#f0e2c6}
+.hero-art{width:100%;height:auto;display:block;border:1px solid #e8c67b69;border-radius:1rem;box-shadow:0 12px 30px #0e22264a}
+@media(min-width:741px){.hero-art{max-height:250px;object-fit:contain;background:#142b39}}
+@media(max-width:740px){header{padding-top:.5rem;padding-bottom:2.3rem}.hero{grid-template-columns:1fr;gap:.8rem;margin-top:0}.hero-copy h1{max-width:none}.hero-copy .hero-sub{max-width:none}.hero-art{border-radius:.7rem}}
+
 </style></head>
-<body><header><p class="eyebrow">AGENDA INFANTIL I FAMILIAR</p><h1>Nadal en família</h1><p>Província de Girona · Nadal 2026 i Reis 2027</p></header>
-<main><section aria-labelledby="fh"><h2 id="fh">Filtra els plans</h2><form id="filters">
-<div class="chips"><button type="button" id="today" aria-pressed="false">Avui</button><button type="button" id="weekend" aria-pressed="false">Cap de setmana</button><button type="button" id="free" aria-pressed="false">Gratuïtes</button><button type="reset" class="reset">Neteja filtres</button></div>
+<body><header><div class="language-bar"><div class="language" id="languages" role="group" aria-label="Idioma"><button type="button" lang="ca" aria-pressed="true" id="choose-ca">Català</button><button type="button" lang="en" aria-pressed="false" id="choose-en">English</button></div></div><div class="hero"><div class="hero-copy"><p class="eyebrow" data-i18n="eyebrow">AGENDA INFANTIL I FAMILIAR</p><h1 data-i18n="heading">Nadal en família</h1><p class="hero-sub" data-i18n="subheading">Província de Girona · Nadal 2026 i Reis 2027</p></div><img class="hero-art" id="hero-art" src="./hero.svg" width="900" height="400" alt="El tió de Nadal i els tres Reis d’Orient sota l’estel"></div></header>
+<main><section aria-labelledby="fh"><h2 id="fh" data-i18n="filtersHeading">Filtra els plans</h2><form id="filters">
+<div class="chips"><button type="button" id="today" aria-pressed="false" data-i18n="today">Avui</button><button type="button" id="weekend" aria-pressed="false" data-i18n="weekend">Cap de setmana</button><button type="button" id="free" aria-pressed="false" data-i18n="free">Gratuïtes</button><button type="reset" class="reset" data-i18n="reset">Neteja filtres</button></div>
 <div class="fields">
-<label class="lookup">Cerca per activitat o municipi<input type="search" id="q" placeholder="Pessebre, Olot, fanalets…" autocomplete="off"></label>
-<label>Comarca<select id="county"><option value="">Totes les comarques</option></select></label>
-<label>Tipus d’activitat<select id="kind"><option value="">Tots els tipus</option></select></label>
-<label>Des del dia<input type="date" id="from"></label><label>Fins al dia<input type="date" id="to"></label>
-<label>Preu<select id="pay"><option value="">Tots els preus</option><option value="free">Gratuïtes</option><option value="paid">De pagament</option><option value="unknown">No publicat</option></select></label>
-<label>Tarifa mínima (€)<input type="number" id="min" min="0" step="0.01" inputmode="decimal" placeholder="Sense mínim"></label>
-<label>Tarifa màxima (€)<input type="number" id="max" min="0" step="0.01" inputmode="decimal" placeholder="Sense màxim"></label></div>
-<p class="small">El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.</p>
-</form></section><div class="summary"><h2>Activitats</h2><p id="counter" role="status" aria-live="polite"></p></div><div class="cards" id="cards"></div><button id="more" type="button" hidden>Mostra més activitats</button><noscript>Activa JavaScript per consultar l’agenda i aplicar els filtres.</noscript></main>
-<footer>Selecció de les activitats i sessions amb informació publicada. Pot no incloure tots els municipis o canvis d’última hora.</footer>
+<label class="lookup"><span data-i18n="search">Cerca per activitat o municipi</span><input type="search" id="q" data-placeholder="searchPlaceholder" placeholder="Pessebre, Olot, fanalets…" autocomplete="off"></label>
+<label><span data-i18n="county">Comarca</span><select id="county"><option value="" data-i18n="allCounties">Totes les comarques</option></select></label>
+<label><span data-i18n="kind">Tipus d’activitat</span><select id="kind"><option value="" data-i18n="allKinds">Tots els tipus</option></select></label>
+<label><span data-i18n="from">Des del dia</span><input type="date" id="from"></label><label><span data-i18n="to">Fins al dia</span><input type="date" id="to"></label>
+<label><span data-i18n="pay">Preu</span><select id="pay"><option value="" data-i18n="allPrices">Tots els preus</option><option value="free" data-i18n="free">Gratuïtes</option><option value="paid" data-i18n="paid">De pagament</option><option value="unknown" data-i18n="unknown">No publicat</option></select></label>
+<label><span data-i18n="min">Tarifa mínima (€)</span><input type="number" id="min" min="0" step="0.01" inputmode="decimal" data-placeholder="minPlaceholder" placeholder="Sense mínim"></label>
+<label><span data-i18n="max">Tarifa màxima (€)</span><input type="number" id="max" min="0" step="0.01" inputmode="decimal" data-placeholder="maxPlaceholder" placeholder="Sense màxim"></label></div>
+<p class="small" data-i18n="finePrint">El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.</p>
+</form></section><div class="summary"><h2 data-i18n="activities">Activitats</h2><p id="counter" role="status" aria-live="polite"></p></div><div class="cards" id="cards"></div><button id="more" type="button" hidden data-i18n="more">Mostra més activitats</button><noscript>Activa JavaScript per consultar l’agenda i aplicar els filtres. <span lang="en">Enable JavaScript to browse events and use the filters.</span></noscript></main>
+<footer data-i18n="footer">Selecció de les activitats i sessions amb informació publicada. Pot no incloure tots els municipis o canvis d’última hora.</footer>
 <script src="./activitats.js"></script>
+<script src="./english.js"></script>
 <script>
 'use strict';
 const data = window.ACTIVITATS || [];
+const contentEN = window.ACTIVITATS_EN || {};
+const wording = {
+ "eyebrow": [
+  "AGENDA INFANTIL I FAMILIAR",
+  "EVENTS FOR KIDS AND FAMILIES"
+ ],
+ "heading": [
+  "Nadal en família",
+  "Family Christmas"
+ ],
+ "subheading": [
+  "Província de Girona · Nadal 2026 i Reis 2027",
+  "Girona province · Christmas 2026 and Three Kings 2027"
+ ],
+ "filtersHeading": [
+  "Filtra els plans",
+  "Filter activities"
+ ],
+ "today": [
+  "Avui",
+  "Today"
+ ],
+ "weekend": [
+  "Cap de setmana",
+  "This weekend"
+ ],
+ "free": [
+  "Gratuïtes",
+  "Free"
+ ],
+ "reset": [
+  "Neteja filtres",
+  "Clear filters"
+ ],
+ "search": [
+  "Cerca per activitat o municipi",
+  "Search by activity or town"
+ ],
+ "county": [
+  "Comarca",
+  "District (comarca)"
+ ],
+ "allCounties": [
+  "Totes les comarques",
+  "All districts"
+ ],
+ "kind": [
+  "Tipus d’activitat",
+  "Activity type"
+ ],
+ "allKinds": [
+  "Tots els tipus",
+  "All types"
+ ],
+ "from": [
+  "Des del dia",
+  "From"
+ ],
+ "to": [
+  "Fins al dia",
+  "To"
+ ],
+ "pay": [
+  "Preu",
+  "Price"
+ ],
+ "allPrices": [
+  "Tots els preus",
+  "All prices"
+ ],
+ "paid": [
+  "De pagament",
+  "Paid"
+ ],
+ "unknown": [
+  "No publicat",
+  "Not listed"
+ ],
+ "min": [
+  "Tarifa mínima (€)",
+  "Minimum price (€)"
+ ],
+ "max": [
+  "Tarifa màxima (€)",
+  "Maximum price (€)"
+ ],
+ "finePrint": [
+  "El rang filtra per la tarifa mínima publicada. Els preus desconeguts no entren al rang. Consulta les condicions i els horaris a la font abans de sortir.",
+  "The range uses the lowest published price and excludes events without a listed price. Check the source for terms and times before setting off."
+ ],
+ "activities": [
+  "Activitats",
+  "Activities"
+ ],
+ "more": [
+  "Mostra més activitats",
+  "Show more activities"
+ ],
+ "noscript": [
+  "Activa JavaScript per consultar l’agenda i aplicar els filtres.",
+  "Enable JavaScript to browse events and use the filters."
+ ],
+ "footer": [
+  "Selecció de les activitats i sessions amb informació publicada. Pot no incloure tots els municipis o canvis d’última hora.",
+  "This selection includes events and sessions with published details. It may not cover every town or last-minute changes."
+ ],
+ "searchPlaceholder": [
+  "Pessebre, Olot, fanalets…",
+  "Nativity, Olot, lanterns…"
+ ],
+ "minPlaceholder": [
+  "Sense mínim",
+  "No minimum"
+ ],
+ "maxPlaceholder": [
+  "Sense màxim",
+  "No maximum"
+ ],
+ "title": [
+  "Nadal en família · Girona",
+  "Family Christmas · Girona"
+ ],
+ "language": [
+  "Idioma",
+  "Language"
+ ],
+ "freeBadge": [
+  "Gratuïta",
+  "Free"
+ ],
+ "unknownBadge": [
+  "Preu no publicat",
+  "Price not listed"
+ ],
+ "hoursMissing": [
+  "Horari no publicat",
+  "Time not listed"
+ ],
+ "age": [
+  "Edat indicada: ",
+  "Suggested age: "
+ ],
+ "mapTown": [
+  "Municipi a Maps",
+  "Town on Google Maps"
+ ],
+ "source": [
+  "Programa i font",
+  "Programme and source"
+ ],
+ "dateError": [
+  "La data inicial ha de ser anterior o igual a la final.",
+  "The start date must be on or before the end date."
+ ],
+ "priceError": [
+  "El preu mínim no pot superar el màxim.",
+  "The minimum price must not exceed the maximum."
+ ],
+ "empty": [
+  "No hi ha cap cita amb aquests filtres. Prova d’ampliar les dates, la comarca o el preu.",
+  "No events match these filters. Try broadening the dates, district or price range."
+ ],
+ "result": [
+  "cita",
+  "event"
+ ],
+ "results": [
+  "cites",
+  "events"
+ ]
+};
+const kindsEN = {"Esport i moviment":"Sport and movement","Espectacles":"Performances","Pessebres":"Nativity scenes","Parcs i jocs":"Play areas and games","Tallers i contes":"Workshops and storytelling","Tradicions i cercaviles":"Traditions and parades","Altres plans":"Other activities","Reis i patges":"Three Kings and royal pages","Visites i fires":"Visits and fairs"};
+let lang='ca';
+try {if(localStorage.getItem('nadal-language')==='en')lang='en';} catch {}
+const tr=key=>wording[key][lang==='en'?1:0];
+const enField=(row,key)=>Object.hasOwn(contentEN[key]||{},row[key]) ? contentEN[key][row[key]] : row[key];
+const showField=(row,key)=>lang==='en' ? enField(row,key) : row[key];
+const kindName=value=>lang==='en' ? (kindsEN[value]||value) : value;
 const by=id=>document.getElementById(id);
 const form=by('filters'), cards=by('cards'), count=by('counter'), more=by('more');
-const dayFmt=new Intl.DateTimeFormat('ca-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+let dayFmt;
 const mad=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'});
 const iso=date=>date.toISOString().slice(0,10);
 function localDay(now=new Date()){
@@ -54,7 +248,7 @@ function weekendSpan(today){
 const clean=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function matches(row,f){
  const end=row.until||row.d;
- return (!f.from||end>=f.from)&&(!f.to||row.d<=f.to)&&(!f.county||f.county===row.county)&&(!f.kind||f.kind===row.kind)&&(!f.pay||f.pay===row.pay)&&(!f.q||clean([row.t,row.m,row.l,row.county,row.kind,row.a,row.n].join(' ')).includes(clean(f.q)))&&
+ return (!f.from||end>=f.from)&&(!f.to||row.d<=f.to)&&(!f.county||f.county===row.county)&&(!f.kind||f.kind===row.kind)&&(!f.pay||f.pay===row.pay)&&(!f.q||clean([row.t,row.m,row.l,row.county,row.kind,row.a,row.n,kindsEN[row.kind],...['t','l','h','p','a','n'].map(k=>enField(row,k))].join(' ')).includes(clean(f.q)))&&
  ((f.min===null&&f.max===null)||(Number.isFinite(row.price)&&(f.min===null||row.price>=f.min)&&(f.max===null||row.price<=f.max)));
 }
 function el(tag,txt='',cls=''){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
@@ -62,18 +256,33 @@ function link(url,label){try{const u=new URL(url);if(!['http:','https:'].include
 function keyDay(d){return d?dayFmt.format(new Date(d+'T12:00:00Z')):'';}
 function card(r){
  const a=el('article'), top=el('div','','card-top');top.append(el('span',keyDay(r.d)+(r.until&&r.until!==r.d?' – '+keyDay(r.until):'')));
- top.append(el('span',r.pay==='free'?'Gratuïta':r.pay==='paid'?'De pagament':'Preu no publicat','badge '+r.pay));
- a.append(top,el('h3',r.t),el('p',[r.kind,r.county].filter(Boolean).join(' · '),'card-kind'));
- a.append(el('p',[r.l,r.m].filter(Boolean).join(' · '),'card-meta'),el('p',r.h||'Horari no publicat','card-meta'));
- if(r.p&&r.pay!=='unknown'&&!/^gratu[iï]t[ae]?$/i.test(r.p))a.append(el('p',r.p,'small'));
- if(r.a)a.append(el('p','Edat indicada: '+r.a,'small'));if(r.n)a.append(el('p',r.n,'small'));
+ top.append(el('span',r.pay==='free'?tr('freeBadge'):r.pay==='paid'?tr('paid'):tr('unknownBadge'),'badge '+r.pay));
+ a.append(top,el('h3',showField(r,'t')),el('p',[kindName(r.kind),r.county].filter(Boolean).join(' · '),'card-kind'));
+ a.append(el('p',[showField(r,'l'),r.m].filter(Boolean).join(' · '),'card-meta'),el('p',showField(r,'h')||tr('hoursMissing'),'card-meta'));
+ if(r.p&&r.pay!=='unknown'&&!/^gratu[iï]t[ae]?$/i.test(r.p))a.append(el('p',showField(r,'p'),'small'));
+ if(r.a)a.append(el('p',tr('age')+showField(r,'a'),'small'));if(r.n)a.append(el('p',showField(r,'n'),'small'));
  const links=el('div','','card-links');
  const place=r.l&&!/no (confirmat|publicat)|punt exacte/i.test(r.l)?r.l+', ':'';
- const map=link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+r.m+', Girona'),place?'Google Maps':'Municipi a Maps');
- const source=link(r.u,'Programa i font');if(map)links.append(map);if(source)links.append(source);a.append(links);return a;
+ const map=link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+r.m+', Girona'),place?'Google Maps':tr('mapTown'));
+ const source=link(r.u,tr('source'));if(map)links.append(map);if(source)links.append(source);a.append(links);return a;
 }
 const entries=data.slice().sort((x,y)=>x.d.localeCompare(y.d)||(x.h?.match(/^\d\d:\d\d/)?.[0]||'99').localeCompare(y.h?.match(/^\d\d:\d\d/)?.[0]||'99')||x.m.localeCompare(y.m,'ca'));
 for(const k of ['county','kind'])for(const x of Array.from(new Set(entries.map(r=>r[k]).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ca')))by(k).append(new Option(x,x));
+function applyLanguage(next){
+ by('hero-art').alt=next==='en'?'The Tió Christmas log and the Three Kings beneath the star':'El tió de Nadal i els tres Reis d’Orient sota l’estel';
+ lang=next;
+ document.documentElement.lang=lang;
+ document.title=tr('title');
+ by('languages').setAttribute('aria-label',tr('language'));
+ for(const code of ['ca','en'])by('choose-'+code).setAttribute('aria-pressed',String(code===lang));
+ for(const item of document.querySelectorAll('[data-i18n]'))item.textContent=tr(item.dataset.i18n);
+ for(const item of document.querySelectorAll('[data-placeholder]'))item.placeholder=tr(item.dataset.placeholder);
+ for(const option of by('kind').options)if(option.value)option.textContent=kindName(option.value);
+ dayFmt=new Intl.DateTimeFormat(lang==='en'?'en-GB':'ca-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+ try {localStorage.setItem('nadal-language',lang);} catch {}
+ render();
+}
+for(const code of ['ca','en'])by('choose-'+code).addEventListener('click',()=>{applyLanguage(code);by('choose-'+(code==='en'?'ca':'en')).focus();});
 let limit=24;
 function fieldNumber(id){const e=by(id);return e.value===''?null:e.valueAsNumber;}
 function setDates(a,b){by('from').value=a;by('to').value=b;render(true);}
@@ -83,15 +292,15 @@ function render(reset=false){
  by('today').setAttribute('aria-pressed',String(f.from===day&&f.to===day));
  by('weekend').setAttribute('aria-pressed',String(f.from===weekends[0]&&f.to===weekends[1]));
  by('free').setAttribute('aria-pressed',String(f.pay==='free'));
- const issue=f.from&&f.to&&f.from>f.to?'La data inicial ha de ser anterior o igual a la final.':f.min!==null&&f.max!==null&&f.min>f.max?'El preu mínim no pot superar el màxim.':'';
+ const issue=f.from&&f.to&&f.from>f.to?tr('dateError'):f.min!==null&&f.max!==null&&f.min>f.max?tr('priceError'):'';
  const result=issue?[]:entries.filter(r=>matches(r,f));
- cards.replaceChildren();count.textContent=result.length+' '+(result.length===1?'cita':'cites');
- if(!result.length)cards.append(el('p',issue||'No hi ha cap cita amb aquests filtres. Prova d’ampliar les dates, la comarca o el preu.','empty'));
+ cards.replaceChildren();count.textContent=result.length+' '+(result.length===1?tr('result'):tr('results'));
+ if(!result.length)cards.append(el('p',issue||tr('empty'),'empty'));
  else{const frag=document.createDocumentFragment();for(const r of result.slice(0,limit))frag.append(card(r));cards.append(frag);}
  more.hidden=result.length<=limit;
 }
 form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',()=>render(true));form.addEventListener('reset',()=>setTimeout(()=>render(true),0));
 by('today').addEventListener('click',()=>{const t=localDay();by('today').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(t,t);});
 by('weekend').addEventListener('click',()=>by('weekend').getAttribute('aria-pressed')==='true'?setDates('',''):setDates(...weekendSpan(localDay())));
-by('free').addEventListener('click',()=>{by('pay').value=by('pay').value==='free'?'':'free';render(true);});more.addEventListener('click',()=>{limit+=24;render();});render();
+by('free').addEventListener('click',()=>{by('pay').value=by('pay').value==='free'?'':'free';render(true);});more.addEventListener('click',()=>{limit+=24;render();});applyLanguage(lang);
 </script></body></html>
